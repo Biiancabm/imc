@@ -22,8 +22,10 @@ export default async function handler(req, res) {
     if (profileError) throw profileError;
     let customer = profile.stripe_customer_id;
     if (!customer) {
-      const created = await stripe.customers.create({ email: user.email,
-        metadata: { supabase_user_id: user.id } }, { idempotencyKey: 'imc-customer-' + user.id });
+      const created = await stripe.customers.create({
+        email: user.email,
+        metadata: { supabase_user_id: user.id }
+      }, { idempotencyKey: 'imc-customer-' + user.id });
       customer = created.id;
       const { data: updated, error: updateError } = await db.from('profiles')
         .update({ stripe_customer_id: customer }).eq('id', user.id)
@@ -51,7 +53,12 @@ export default async function handler(req, res) {
     });
     return res.status(200).json({ url: checkout.url });
   } catch (error) {
-    console.error('checkout:', error.message);
-    return res.status(500).json({ error: 'Não foi possível iniciar o checkout. Verifique as configurações no Vercel.' });
+    console.error('checkout:', error);
+
+    return res.status(500).json({
+      error: error.message,
+      code: error.code || null,
+      type: error.type || null
+    });
   }
 }
