@@ -1,10 +1,14 @@
 node_modules/
 dist/
-.env
-.env.*
 !.env.example
 .vercel/
 .DS_Store
+.env
+.env.*
+!.env.example
 playwright-report/
 test-results/
 coverage/
+
+.vercel
+.env*

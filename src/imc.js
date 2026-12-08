@@ -1,6 +1,6 @@
 export function calcularIMC(peso, altura) {
   if (!Number.isFinite(peso) || !Number.isFinite(altura) ||
-      peso <= 0 || peso > 600 || altura < 0.5 || altura > 2.7) {
+    peso <= 0 || peso > 600 || altura < 0.5 || altura > 2.7) {
     throw new RangeError('Informe peso e altura válidos (altura em metros).');
   }
   return Number((peso / (altura * altura)).toFixed(2));
